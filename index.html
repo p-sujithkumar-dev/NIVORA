@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NIVORA — Weather, Reimagined</title>
+    <meta name="description" content="NIVORA - Your personal weather dashboard.">
+
+    <link rel="icon" href="./assets/logo.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="logo">
+            <img src="./assets/logo.png" alt="NIVORA"
+                 onerror="this.style.display='none'">
+            <span>NIVORA<span class="logo-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU</p>
+
+            <a href="#overview" class="menu-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#forecast" class="menu-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Forecast</span>
+            </a>
+
+            <a href="#highlights" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Highlights</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <h3>Stay ahead<br>of the weather.</h3>
+                <p>Know before you go.</p>
+            </div>
+            <p class="sidebar-copy">© 2026 NIVORA</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <p class="breadcrumb">DASHBOARD / OVERVIEW</p>
+                <h1>Weather Overview</h1>
+            </div>
+
+            <div class="top-actions">
+
+                <button id="locationBtn" class="round-btn"
+                        title="Use my location" type="button">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+
+                <button id="refreshBtn" class="round-btn"
+                        title="Refresh weather" type="button">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH -->
+        <section class="search-area">
+
+            <form id="searchForm" class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchBtn">
+                    Search
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <span class="search-hint">
+                <i class="fa-solid fa-globe"></i>
+                Explore weather worldwide
+            </span>
+
+        </section>
+
+
+        <!-- LOADING -->
+        <div id="loading" class="loading hidden">
+            <div class="loader"></div>
+            <span>Gathering weather data...</span>
+        </div>
+
+
+        <!-- ERROR -->
+        <div id="errorMessage" class="error-message hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="errorText">Unable to load weather data.</span>
+        </div>
+
+
+        <div id="weatherContent">
+
+            <!-- CURRENT WEATHER -->
+            <section id="overview" class="hero-weather">
+
+                <div class="hero-content">
+
+                    <div class="hero-top">
+
+                        <div>
+                            <span class="live-label">
+                                <span class="live-dot"></span>
+                                LIVE WEATHER
+                            </span>
+
+                            <h2 id="cityName">Madurai, India</h2>
+
+                            <p class="hero-subtitle" id="updatedTime">
+                                <i class="fa-regular fa-clock"></i>
+                                Updated just now
+                            </p>
+                        </div>
+
+                        <div class="hero-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="todayDate">TODAY</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-middle">
+
+                        <div class="temperature-block">
+
+                            <div class="temperature">
+                                <span id="temperature">--</span><sup>°C</sup>
+                            </div>
+
+                            <h3 id="weatherDescription">Loading weather...</h3>
+
+                            <p class="feels">
+                                Feels like <strong id="feelsLike">--°C</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="hero-weather-icon">
+                            <i id="weatherIcon" class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-bottom">
+
+                        <div class="hero-info">
+                            <i class="fa-solid fa-droplet"></i>
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="hero-info">
+                            <i class="fa-solid fa-wind"></i>
+                            <div>
+                                <small>Wind speed</small>
+                                <strong id="windSpeed">-- km/h</strong>
+                            </div>
+                        </div>
+
+                        <div class="hero-info">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div>
+                                <small>Pressure</small>
+                                <strong id="pressure">-- hPa</strong>
+                            </div>
+                        </div>
+
+                        <div class="hero-info">
+                            <i class="fa-solid fa-eye"></i>
+                            <div>
+                                <small>Visibility</small>
+                                <strong id="visibility">-- km</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-decoration decoration-one"></div>
+                <div class="hero-decoration decoration-two"></div>
+
+            </section>
+
+
+            <!-- FORECAST -->
+            <section id="forecast" class="forecast-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <p class="section-eyebrow">THE DAYS AHEAD</p>
+                        <h2>5-Day Forecast</h2>
+                    </div>
+
+                    <span class="section-icon">
+                        <i class="fa-solid fa-calendar-week"></i>
+                    </span>
+
+                </div>
+
+                <div id="forecastContainer" class="forecast-grid">
+                    <!-- JavaScript forecast cards -->
+                </div>
+
+            </section>
+
+
+            <!-- HIGHLIGHTS -->
+            <section id="highlights" class="highlights-section">
+
+                <div class="section-header">
+                    <div>
+                        <p class="section-eyebrow">WEATHER DETAILS</p>
+                        <h2>Today's Highlights</h2>
+                    </div>
+                </div>
+
+                <div class="highlight-grid">
+
+                    <article class="highlight-card">
+                        <div class="highlight-top">
+                            <span>Humidity</span>
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 id="humidityHighlight">--%</h3>
+                        <p>Relative humidity</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <div class="highlight-top">
+                            <span>Wind Speed</span>
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h3 id="windHighlight">-- km/h</h3>
+                        <p>Current wind speed</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <div class="highlight-top">
+                            <span>Pressure</span>
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 id="pressureHighlight">-- hPa</h3>
+                        <p>Atmospheric pressure</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <div class="highlight-top">
+                            <span>Visibility</span>
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 id="visibilityHighlight">-- km</h3>
+                        <p>Current visibility</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>
+                <strong>NIVORA<span>.</span></strong>
+                <p>Outside, in focus.</p>
+            </div>
+
+            <p>Powered by Open-Meteo API · © <span id="currentYear"></span></p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="./script.js" defer></script>
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("todayDate").textContent =
+        new Date().toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric"
+        });
+</script>
+
+</body>
+</html>
